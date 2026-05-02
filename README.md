@@ -63,6 +63,60 @@ docker-compose ps
 
 ---
 
+## 🔄 Reinicialização automática de containers
+
+Para configurar um container para reiniciar automaticamente em caso de falha ou após reinício do sistema, adicione a política `restart` no serviço desejado:
+
+```yaml
+services:
+  wordpress:
+    restart: always      # sempre reinicia
+    # restart: on-failure  # reinicia só se sair com erro
+    # restart: unless-stopped  # reinicia sempre, exceto se parado manualmente
+```
+
+---
+
+## 📊 Status e manutenção de containers
+
+### Ver o status detalhado dos containers
+
+```bash
+docker-compose ps
+```
+
+### Inspecionar um container específico
+
+```bash
+docker inspect docker-compose-curso-wordpress-1
+```
+
+### Acessar o terminal de um container em execução
+
+```bash
+docker-compose exec wordpress bash
+docker-compose exec db bash
+```
+
+### Reconstruir as imagens (após alterações no Compose)
+
+```bash
+docker-compose up --build
+```
+
+### Remover containers parados, imagens e volumes não utilizados
+
+```bash
+docker system prune
+```
+
+> Adicione `-a` para remover também imagens não usadas por nenhum container:
+```bash
+docker system prune -a
+```
+
+---
+
 ## 🗂️ Estrutura esperada do projeto
 
 ```
